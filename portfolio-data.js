@@ -217,6 +217,14 @@ window.PF = {
 
   experience: [
     {
+      role: "Founding Systems Engineer", co: "NorthCorp Labs", loc: "ncorplabs.com", date: "2026 - Present", logo: "https://ncorplabs.com/apple-touch-icon.png",
+      bullets: [
+        "Founding engineer building precision software and efficient AI compute",
+        "Shipped LexForge: agentic retrieval & multi-expert risk reasoning over legal and financial filings",
+        "Building LLM inference, GPU profiling and benchmarking tooling",
+      ],
+    },
+    {
       role: "Assistant Manager (AI) · Deep Learning Lab", co: "National Centre for Physics", loc: "Islamabad, PK", date: "Apr 2023 - Apr 2026", logo: "assets/aitec.png",
       bullets: [
         "Led UAV drone-imagery research on wheat head detection: field data acquisition, annotation & extensive detector studies",
