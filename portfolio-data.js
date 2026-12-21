@@ -217,11 +217,11 @@ window.PF = {
 
   experience: [
     {
-      role: "Founding Systems Engineer", co: "NorthCorp Labs", loc: "ncorplabs.com", date: "2026 - Present", logo: "https://ncorplabs.com/apple-touch-icon.png",
+      role: "Founding Systems Engineer", co: "NorthCorp Labs", loc: "ncorplabs.com", date: "Apr 2026 - Present", logo: "https://ncorplabs.com/apple-touch-icon.png",
       bullets: [
-        "Founding engineer building precision software and efficient AI compute",
-        "Shipped LexForge: agentic retrieval & multi-expert risk reasoning over legal and financial filings",
-        "Building LLM inference, GPU profiling and benchmarking tooling",
+        "Own technical direction end to end: architecture, technical calls & delivery",
+        "Build efficient AI systems: LLM inference serving, GPU profiling, benchmarking & optimization",
+        "Deploy and operate AI workloads on cloud GPU infrastructure",
       ],
     },
     {
