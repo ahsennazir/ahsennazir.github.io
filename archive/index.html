@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1CKRST52JK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-1CKRST52JK');
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ahsen Nazir | Archive</title>
+<meta name="description" content="A quiet repository of academic history: education, experience, publications, research and technical work." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #1d1d1b;
+    --muted: #5f5d57;
+    --faint: #8a877f;
+    --rule: #dedbd3;
+    --link: #1f3f73;
+    --bg: #fdfcf9;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "EB Garamond", Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.4;
+  }
+  a { color: var(--link); text-decoration: none; border-bottom: 1px solid rgba(31,63,115,.25); }
+  a:hover { border-bottom-color: var(--link); }
+  .page { max-width: 860px; margin: 0 auto; padding: 36px 24px 40px; }
+
+  /* Header */
+  header.id { display: flex; gap: 24px; align-items: flex-start; }
+  .photo {
+    width: 124px; height: 150px; flex: none;
+    object-fit: cover; object-position: center top;
+    border: 1px solid var(--rule);
+    background: #eee;
+  }
+  .id h1 { font-weight: 500; font-size: 30px; line-height: 1; margin: -2px 0 6px; letter-spacing: .2px; }
+  .id .role { margin: 0; color: var(--muted); }
+  .side { width: 140px; flex: none; }
+  .side .photo { width: 140px; height: 168px; display: block; }
+  .id .contact { list-style: none; margin: 8px 0 0; padding: 0; font-size: 14.5px; line-height: 1.5;
+    display: grid; grid-template-columns: auto auto; justify-content: space-between; column-gap: 10px; }
+  .id .contact a { overflow-wrap: anywhere; }
+  .id .contact a.orcid { display: inline-flex; align-items: center; gap: 4px; }
+  .id .contact a.orcid svg { width: 13px; height: 13px; flex: none; }
+  .intro { margin: 10px 0 0; font-size: 16.5px; }
+  .intro + .intro { margin-top: 6px; }
+
+  /* Sections */
+  h2 {
+    font-weight: 500; font-size: 13.5px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--muted);
+    margin: 24px 0 8px; padding-bottom: 3px;
+    border-bottom: 1px solid var(--rule);
+  }
+  h3 { font-weight: 500; font-style: italic; font-size: 16px; color: var(--muted); margin: 10px 0 6px; }
+
+  ul.plain { list-style: none; margin: 0; padding: 0; }
+  ul.bullets { margin: 2px 0 0; padding-left: 18px; }
+  ul.bullets li { margin: 0; }
+
+  /* Dated entries */
+  .entry { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; margin: 0 0 7px; }
+  .entry .what { min-width: 0; }
+  .entry .when { color: var(--faint); font-size: 15px; white-space: nowrap; text-align: right; }
+  .entry .title { font-weight: 500; }
+  .entry .sub, .entry .note { color: var(--muted); font-size: 15.5px; }
+  .entry .bullets { font-size: 15.5px; color: var(--muted); }
+
+  /* Publications */
+  .pub { display: grid; grid-template-columns: 40px 1fr; gap: 12px; margin: 0 0 9px; align-items: start; }
+  .cover {
+    width: 40px; height: 53px; object-fit: cover; display: block;
+    border: 1px solid var(--rule); background: #f1efe9;
+  }
+  .poster { display: grid; grid-template-columns: 92px 1fr auto; column-gap: 14px; margin: 0 0 9px; align-items: start; font-size: 15.5px; }
+  .poster .ptitle { font-weight: 500; font-size: 17px; }
+  .poster .venue { font-style: italic; }
+  .poster .meta { color: var(--muted); font-size: 15px; }
+  .poster .meta strong { font-weight: 500; color: var(--ink); }
+  .poster .award { font-size: 15px; }
+  .poster .award::before { content: "★ "; color: #b08a2e; }
+  .poster .when { color: var(--faint); font-size: 15px; white-space: nowrap; }
+  .poster-thumb { border: 0; display: block; }
+  .poster-thumb img { width: 92px; height: auto; display: block; border: 1px solid var(--rule); transition: transform .15s ease; }
+  .poster-thumb:hover img { transform: scale(1.03); }
+  .cover-right { object-position: 100% 50%; }
+  .cover-fallback {
+    width: 40px; height: 53px; border: 1px solid var(--rule); background: #f1efe9;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; letter-spacing: .06em; color: var(--muted);
+  }
+  .pub .ptitle { font-weight: 500; }
+  .pub .venue { font-style: italic; }
+  .pub > div:last-child { font-size: 15.5px; }
+  .pub .ptitle { font-size: 17px; }
+  .pub .meta { color: var(--muted); font-size: 15px; }
+  .status {
+    display: inline-block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--muted); border: 1px solid var(--rule); padding: 0 5px; margin-left: 4px;
+    line-height: 1.5; vertical-align: 1px;
+  }
+
+  .interests { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 24px; font-size: 15.5px; padding-left: 0; list-style: none; }
+  .interests li { padding-left: 14px; position: relative; }
+  .interests li::before { content: "·"; position: absolute; left: 2px; color: var(--faint); font-weight: 600; }
+
+  /* Compute */
+  .compute-lede { margin: 0 0 12px; font-size: 15.5px; color: var(--muted); }
+  .gens { display: grid; grid-template-columns: repeat(3, max-content); justify-content: space-between; position: relative; }
+  .gen, .pub > div, .entry .what { min-width: 0; }
+  .pub .meta a { overflow-wrap: anywhere; }
+  .gens::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 7px;
+    border-top: 1px solid var(--rule);
+  }
+  .gen { position: relative; padding-right: 16px; }
+  .gen::before {
+    content: ""; position: absolute; left: 0; top: 3px; width: 9px; height: 9px; border-radius: 50%;
+    background: var(--bg); border: 1px solid var(--faint);
+  }
+  .gen .arch { padding-top: 20px; font-style: italic; color: var(--muted); font-size: 15.5px; }
+  .gen .arch span { font-style: normal; color: var(--faint); font-size: 13.5px; margin-left: 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .chip {
+    font-size: 15.5px; padding: 1px 9px; border: 1px solid var(--rule); background: #fff;
+    display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap;
+  }
+  .chip::before { content: ""; width: 6px; height: 6px; border: 1px solid var(--muted); align-self: center; }
+  .chip.dc { border-color: #b9b5aa; }
+  .chip.dc::before { background: var(--ink); border-color: var(--ink); }
+  .chip small { color: var(--faint); font-size: 12.5px; }
+  .compute-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px; margin-top: 12px; font-size: 14px; color: var(--faint); }
+  .compute-foot .key { display: inline-flex; align-items: center; gap: 6px; margin-right: 14px; }
+  .compute-foot .sq { width: 6px; height: 6px; border: 1px solid var(--muted); display: inline-block; }
+  .compute-foot .sq.f { background: var(--ink); border-color: var(--ink); }
+
+  footer { margin-top: 28px; padding-top: 8px; border-top: 1px solid var(--rule); color: var(--faint); font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+  @media (max-width: 700px) {
+    .interests { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 16.5px; }
+    .page { padding-top: 24px; }
+    header.id { gap: 16px; }
+    header.id { flex-direction: column; }
+    .side { width: auto; display: flex; gap: 16px; align-items: flex-end; }
+    .side .photo { width: 96px; height: 116px; }
+    .entry { grid-template-columns: 1fr; }
+    .entry .when { text-align: left; }
+    .poster { grid-template-columns: 72px 1fr; }
+    .poster-thumb img { width: 72px; }
+    .poster .when { grid-column: 2; }
+    .interests { grid-template-columns: 1fr; }
+    .gens { grid-template-columns: 1fr; row-gap: 10px; }
+    .gens::before { display: none; }
+    .gen .arch { padding-top: 0; padding-left: 18px; }
+  }
+  @media print {
+    body { background: #fff; font-size: 11pt; }
+    a { border: 0; color: inherit; }
+    .page { padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="id">
+    <div class="side">
+      <img class="photo" src="../assets/archive/headshot.jpg" alt="Ahsen Nazir" />
+      <ul class="contact">
+        <li><a href="mailto:ahsen@ncorplabs.com" title="ahsen@ncorplabs.com">Email</a></li>
+        <li><a class="orcid" href="https://orcid.org/0000-0003-3898-5661" target="_blank" rel="noopener" title="ORCID 0000-0003-3898-5661"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="#A6CE39" d="M256 128c0 70.7-57.3 128-128 128S0 198.7 0 128 57.3 0 128 0s128 57.3 128 128z"/><path fill="#FFF" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7 0-21.5-13.7-39.7-43.7-39.7h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"/></svg>ORCID</a></li>
+        <li><a href="https://github.com/ahsennazir" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://drive.google.com/file/d/1FdTTZCA5VbFh3Z3H3nPGXhBbMyBIVNP9/view?usp=sharing" target="_blank" rel="noopener">CV</a></li>
+      </ul>
+    </div>
+    <div>
+      <h1>Ahsen Nazir</h1>
+      <p class="role">AI Researcher · Deep Learning &amp; ML Systems</p>
+      <p class="role">MS Computer Science, PIEAS</p>
+      <p class="intro">
+    Ahsen Nazir is an AI researcher working across deep learning, computer vision and efficient inference for
+    large language models. After an MS in Computer Science at PIEAS, Nazir spent three years at the Deep Learning
+    Lab of the National Centre for Physics, Islamabad, leading research on UAV-based wheat detection and taking
+    OCR and language models into deployment. Nazir has published at IEEE conferences, reviewed for Elsevier,
+    taught AI courses and helped organize the National AI Seminar series.
+      </p>
+    </div>
+  </header>
+
+  <h2>Research Interests</h2>
+  <ul class="interests">
+    <li>Distributed LLM inference</li>
+    <li>KV-cache-aware scheduling</li>
+    <li>GPU performance profiling</li>
+    <li>UAV imagery for agriculture</li>
+    <li>OCR and document understanding</li>
+    <li>Deep learning for network security</li>
+  </ul>
+
+  <h2>FLOPs &amp; Silicon</h2>
+  <p class="compute-lede">Hardware I have trained, served and profiled models on, across three NVIDIA GPU generations.</p>
+  <div class="gens">
+    <div class="gen">
+      <div class="arch">Volta <span>2017</span></div>
+      <div class="chips"><span class="chip dc">V100</span></div>
+    </div>
+    <div class="gen">
+      <div class="arch">Ampere <span>2020</span></div>
+      <div class="chips">
+        <span class="chip dc">A100 <small>server</small></span>
+        <span class="chip">RTX 3090</span>
+        <span class="chip">RTX A4000</span>
+        <span class="chip">RTX A2000</span>
+      </div>
+    </div>
+    <div class="gen">
+      <div class="arch">Ada Lovelace <span>2023</span></div>
+      <div class="chips"><span class="chip dc">L40S</span><span class="chip">RTX 4070 Ti</span></div>
+    </div>
+  </div>
+  <div class="compute-foot">
+    <span><span class="key"><span class="sq f"></span>data centre</span><span class="key"><span class="sq"></span>workstation</span></span>
+    <span>Kernel- and system-level profiling with NVIDIA Nsight Systems</span>
+  </div>
+
+  <h2>Publications</h2>
+
+  <h3>Journal articles, under review (2026)</h3>
+
+  <div class="pub">
+    <img class="cover" src="https://media.springernature.com/full/springer-static/cover-hires/journal/11227?as=webp" alt="The Journal of Supercomputing cover" loading="lazy" referrerpolicy="no-referrer" />
+    <div>
+      <div class="ptitle">When Does KV-Aware Routing Help? A Controlled Empirical Study of Round-Robin and KV-Aware Request Placement in NVIDIA Dynamo</div>
+      <div><span class="venue">The Journal of Supercomputing</span> (Springer), 2026 <span class="status">Editorial assignment</span></div>
+      <div class="meta">Code: <a href="https://github.com/ahsennazir/dynamo-bench" target="_blank" rel="noopener">dynamo-bench</a></div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <img class="cover" src="https://media.springernature.com/full/springer-static/cover-hires/journal/10922?as=webp" alt="Journal of Network and Systems Management cover" loading="lazy" referrerpolicy="no-referrer" />
+    <div>
+      <div class="ptitle">Detecting Unseen Network Attacks with a Class-Weighted Deep Ensemble and WGAN-Based Data Balancing</div>
+      <div><span class="venue">Journal of Network and Systems Management</span> (Springer), 2026 <span class="status">Editorial assignment</span></div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <img class="cover" src="https://media.springernature.com/full/springer-static/cover-hires/journal/11119?as=webp" alt="Precision Agriculture cover" loading="lazy" referrerpolicy="no-referrer" />
+    <div>
+      <div class="ptitle">No Reliable Gain from Feature-Pyramid Attention in Wheat Head Detection: Detector Choice and a Few Field Labels Matter More</div>
+      <div><span class="venue">Precision Agriculture</span> (Springer), 2026 <span class="status">Technical checks</span></div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <img class="cover" src="https://ars.els-cdn.com/content/image/X00983004.jpg" alt="Computers &amp; Geosciences cover" loading="lazy" referrerpolicy="no-referrer" />
+    <div>
+      <div class="ptitle">Predicting True Vertical Thickness in Horizontal Wells from Formation Structure</div>
+      <div><span class="venue">Computers &amp; Geosciences</span> (Elsevier), 2026 <span class="status">Submitted</span></div>
+    </div>
+  </div>
+
+  <h3>Conference papers</h3>
+
+  <div class="pub">
+    <img class="cover cover-right" src="../assets/archive/seebot.jpg" alt="ICAIE 2025 proceedings" loading="lazy" referrerpolicy="no-referrer"
+         onerror="this.outerHTML='<div class=&quot;cover-fallback&quot;>IEEE</div>'" />
+    <div>
+      <div class="ptitle"><a href="https://doi.org/10.1109/ICAIE64856.2025.11158323" target="_blank" rel="noopener">SEEBot: Leveraging Open-Source LLMs and RAG for Secure and Economical Enterprise Chatbots</a></div>
+      <div><span class="venue">2025 5th International Conference on Artificial Intelligence and Education (ICAIE)</span>, 14–16 May 2025</div>
+      <div class="meta">IEEE · DOI: <a href="https://doi.org/10.1109/ICAIE64856.2025.11158323" target="_blank" rel="noopener">10.1109/ICAIE64856.2025.11158323</a></div>
+    </div>
+  </div>
+
+  <div class="pub">
+    <img class="cover" src="https://cacsuk.co.uk/wp-content/uploads/2025/04/ICAC_2024_Cover_Page-1448x2048.jpg" alt="ICAC 2024 proceedings" loading="lazy" referrerpolicy="no-referrer"
+         onerror="this.outerHTML='<div class=&quot;cover-fallback&quot;>IEEE</div>'" />
+    <div>
+      <div class="ptitle"><a href="https://doi.org/10.1109/ICAC61394.2024.10718738" target="_blank" rel="noopener">AI-powered Thermal Comfort: Predicting Indoor Air Temperature for Efficient HVAC Systems</a></div>
+      <div><span class="venue">2024 29th International Conference on Automation and Computing (ICAC)</span>, 28–30 Aug 2024</div>
+      <div class="meta">IEEE · DOI: <a href="https://doi.org/10.1109/ICAC61394.2024.10718738" target="_blank" rel="noopener">10.1109/ICAC61394.2024.10718738</a></div>
+    </div>
+  </div>
+
+  <h3>Posters</h3>
+  <div class="poster">
+    <a class="poster-thumb" href="../assets/archive/poster-wheat-yield.png" target="_blank" rel="noopener" aria-label="Open poster full size">
+      <img src="../assets/archive/poster-wheat-yield.png" alt="Poster: Precision Agriculture: Wheat Crop Classification and Yield Estimation" loading="lazy" />
+    </a>
+    <div class="what">
+      <div class="ptitle">Precision Agriculture: Wheat Crop Classification and Yield Estimation</div>
+      <div class="meta"><strong>Ahsen Nazir</strong>, Rana Fayyaz Ahmad</div>
+      <div><span class="venue">International Symposium on Artificial Intelligence, Medical Imaging and Pattern Recognition (ISAIMP-2023)</span>, NCP Islamabad</div>
+      <div class="award">Best Poster Award, second position</div>
+      <div class="meta">Faster R-CNN with a Feature Pyramid Network for wheat-spike detection and counting on the Global Wheat Detection dataset; ResNeXt-101 at high input resolution reached 85.0 AP and 8.4% MAE. <a href="../assets/archive/poster-wheat-yield.png" target="_blank" rel="noopener">View poster</a></div>
+    </div>
+    <div class="when">Jul 2023</div>
+  </div>
+
+  <h2>Education</h2>
+  <div class="entry">
+    <div class="what">
+      <div class="title">MS Computer Science</div>
+      <div class="sub">Pakistan Institute of Engineering and Applied Sciences (PIEAS), Islamabad</div>
+      <div class="note">CGPA 3.65 / 4.00 · IT Endowment Scholarship (fully funded) · Research in deep neural networks</div>
+    </div>
+    <div class="when">2021 – 2022</div>
+  </div>
+  <div class="entry">
+    <div class="what">
+      <div class="title">BS Computer Science</div>
+      <div class="sub">Bahria University, Islamabad Campus</div>
+      <div class="note">Distinction in final-year project</div>
+    </div>
+    <div class="when">2015 – 2020</div>
+  </div>
+
+  <h2>Research &amp; Professional Experience</h2>
+  <div class="entry">
+    <div class="what">
+      <div class="title">Assistant Manager (Artificial Intelligence), Deep Learning Lab</div>
+      <div class="sub">CoE Artificial Intelligence Technology Centre (AITeC), National Centre for Physics, Islamabad</div>
+      <ul class="bullets">
+        <li>Led research on wheat head detection from UAV (drone) imagery: field data acquisition, dataset construction and annotation, and extensive controlled experiments across detectors and attention modules.</li>
+        <li>Deployed the resulting detection models for analysis of field imagery.</li>
+        <li>Developed and deployed encoder–decoder OCR models for document digitization and structured extraction.</li>
+        <li>Built REST APIs for model serving and deployed large language models on in-house GPU infrastructure.</li>
+        <li>Taught AITeC short courses; organizing committee for the National AI Seminar series.</li>
+      </ul>
+    </div>
+    <div class="when">Apr 2023 – Apr 2026</div>
+  </div>
+  <div class="entry">
+    <div class="what">
+      <div class="title">AI Fellow</div>
+      <div class="sub">AI Fellowship Course, AITeC, National Centre for Physics, Islamabad</div>
+      <div class="note">Ranked first in cohort; led to appointment at NCP</div>
+    </div>
+    <div class="when">Jan – Mar 2023</div>
+  </div>
+  <div class="entry">
+    <div class="what">
+      <div class="title">AI Trainee (visiting, from AITeC)</div>
+      <div class="sub">Shenzhen AiMall Technology Co., Ltd., Shenzhen, China</div>
+      <div class="note">Diffusion-based image animation from pose and audio; memory offloading and multi-GPU parallelization</div>
+    </div>
+    <div class="when">Dec 2024 – Feb 2025</div>
+  </div>
+  <div class="entry">
+    <div class="what">
+      <div class="title">Independent AI Developer</div>
+      <div class="sub">Freelance, remote</div>
+      <div class="note">Computer vision and NLP systems for clients in the USA, Japan and Malaysia</div>
+    </div>
+    <div class="when">2020 – 2025</div>
+  </div>
+
+  <h2>Teaching &amp; Instruction</h2>
+  <div class="entry">
+    <div class="what">
+      <div class="title">Instructor, Basic Course on Artificial Intelligence</div>
+      <div class="sub">AITeC, National Centre for Physics, Islamabad</div>
+    </div>
+    <div class="when">Feb 2025</div>
+  </div>
+  <div class="entry">
+    <div class="what">
+      <div class="title">Instructor, Advanced Workshop on Machine &amp; Deep Learning and Computer Vision</div>
+      <div class="sub">AITeC, National Centre for Physics, Islamabad</div>
+    </div>
+    <div class="when">Aug 2024</div>
+  </div>
+
+  <h2>Honors &amp; Awards</h2>
+  <div class="entry">
+    <div class="what">
+      <div class="title">Best Poster Award, second position</div>
+      <div class="sub">ISAIMP-2023, National Centre for Physics</div>
+    </div>
+    <div class="when">2023</div>
+  </div>
+  <div class="entry">
+    <div class="what">
+      <div class="title">AI Fellowship, ranked first in cohort</div>
+      <div class="sub">AITeC, National Centre for Physics</div>
+    </div>
+    <div class="when">2023</div>
+  </div>
+  <div class="entry">
+    <div class="what">
+      <div class="title">IT Endowment Scholarship (fully funded MS)</div>
+      <div class="sub">Pakistan Institute of Engineering and Applied Sciences</div>
+    </div>
+    <div class="when">2021</div>
+  </div>
+
+  <h2>Academic Service</h2>
+  <h3>Peer review</h3>
+  <div class="pub">
+    <img class="cover" src="https://ars.els-cdn.com/content/image/X11100168.jpg" alt="Alexandria Engineering Journal cover" loading="lazy" referrerpolicy="no-referrer" />
+    <div>
+      <div class="ptitle">Reviewer, <span class="venue">Alexandria Engineering Journal</span></div>
+      <div>Elsevier · ISSN 1110-0168 · 1 manuscript reviewed, 2025</div>
+    </div>
+  </div>
+  <h3>Organizing</h3>
+  <div class="entry">
+    <div class="what">
+      <div class="title">Organizing Committee, 3rd National Artificial Intelligence Seminar (NAIS-2024)</div>
+      <div class="sub">AITeC, National Centre for Physics, Islamabad</div>
+    </div>
+    <div class="when">Jul 2024</div>
+  </div>
+  <div class="entry">
+    <div class="what">
+      <div class="title">Organizing Committee, 2nd National Artificial Intelligence Seminar (NAIS-2023)</div>
+      <div class="sub">AITeC, National Centre for Physics, Islamabad</div>
+    </div>
+    <div class="when">Jun 2023</div>
+  </div>
+
+  <h2>Colloquia, Symposia &amp; Workshops</h2>
+  <div class="entry">
+    <div class="what">
+      <div class="title">Generative AI Techniques for Animating Images</div>
+      <div class="sub">Colloquium, speaker · National Centre for Physics, Islamabad</div>
+    </div>
+    <div class="when">Mar 2025</div>
+  </div>
+  <div class="entry">
+    <div class="what">
+      <div class="title">49th International Nathiagali Summer College on Physics and Contemporary Needs (INSC)</div>
+      <div class="sub">Activity II: Artificial Intelligence and Machine Learning · organized by PAEC and NCP</div>
+    </div>
+    <div class="when">Jun – Jul 2024</div>
+  </div>
+  <div class="entry">
+    <div class="what">
+      <div class="title">Workshop on Cyber Weapons and Malware Analysis</div>
+      <div class="sub">Cyber &amp; Information Security Lab, Institute of Space Technology, Islamabad</div>
+    </div>
+    <div class="when">Mar 2024</div>
+  </div>
+  <div class="entry">
+    <div class="what">
+      <div class="title">International Symposium on AI, Medical Imaging and Pattern Recognition (ISAIMP-2023)</div>
+      <div class="sub">AITeC, National Centre for Physics, Islamabad · participant and poster presenter</div>
+    </div>
+    <div class="when">Jul 2023</div>
+  </div>
+  <div class="entry">
+    <div class="what">
+      <div class="title">Young Officers Orientation Course</div>
+      <div class="sub">Pakistan Centre of Excellence for Nuclear Security (PCENS)</div>
+    </div>
+    <div class="when">2023</div>
+  </div>
+
+  <h2>Selected Technical Work</h2>
+  <div class="entry">
+    <div class="what">
+      <div class="title"><a href="https://github.com/ahsennazir/dynamo-bench" target="_blank" rel="noopener">Dynamo Bench</a></div>
+      <div class="note">Benchmark harness for KV-cache-aware versus round-robin request routing in NVIDIA Dynamo with vLLM workers; the artifact behind the <em>Journal of Supercomputing</em> submission.</div>
+    </div>
+    <div class="when">2026</div>
+  </div>
+  <div class="entry">
+    <div class="what">
+      <div class="title"><a href="https://www.loom.com/share/b3c37e7fa40f4644bad4921d1198d072" target="_blank" rel="noopener">AI Autopsy</a></div>
+      <div class="note">Browser-based ONNX workbench linking static graph structure to runtime profiles, with validated graph rewrites across WebGPU, Apple Silicon and CUDA targets.</div>
+    </div>
+    <div class="when">2026</div>
+  </div>
+  <div class="entry">
+    <div class="what">
+      <div class="title"><a href="https://github.com/ahsennazir/ga-analysis" target="_blank" rel="noopener">Information extraction from engineering drawings</a></div>
+      <div class="note">Object detection (YOLOv8) combined with OCR and OCR-free document models (PaddleOCR, Donut) for structured output from general-arrangement drawings.</div>
+    </div>
+    <div class="when"></div>
+  </div>
+  <div class="entry">
+    <div class="what">
+      <div class="title"><a href="https://github.com/ahsennazir/avatarai-live-demo" target="_blank" rel="noopener">Interactive local avatars</a></div>
+      <div class="note">Real-time pipeline of local LLM, speech recognition, speech synthesis and GAN-based lip-sync on a single consumer GPU.</div>
+    </div>
+    <div class="when"></div>
+  </div>
+
+  <h2>Certifications</h2>
+  <ul class="plain">
+    <li class="entry"><div class="what">AWS Cloud Quest: Cloud Practitioner · Amazon Web Services · <a href="https://www.credly.com/badges/bfcc52e0-116f-46e1-b7a2-db0d43a8e9d5/public_url" target="_blank" rel="noopener">credential</a></div><div class="when">2026</div></li>
+    <li class="entry"><div class="what">Enterprise Design Thinking Practitioner · IBM · <a href="https://www.credly.com/badges/7482f568-c2e3-4ce6-a81f-597832468b93/public_url" target="_blank" rel="noopener">credential</a></div><div class="when">2021</div></li>
+  </ul>
+
+  <footer>
+    <span>Last updated December 2026</span>
+    <a href="../">Portfolio</a>
+  </footer>
+
+</div>
+</body>
+</html>
