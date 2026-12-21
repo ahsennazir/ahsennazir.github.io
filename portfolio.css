@@ -489,6 +489,99 @@ body.no-motion * {
   display: block;
 }
 
+/* archive orb (replaces portrait) */
+.archive-orb.fadeword {
+  grid-area: portrait;
+  justify-self: center;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(340px, 100%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.archive-orb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px dashed var(--border-strong);
+}
+
+.archive-orb .orb-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: spin 36s linear infinite;
+}
+
+.archive-orb .orb-ring text {
+  font-family: var(--mono);
+  font-size: 8.6px;
+  letter-spacing: .12em;
+  fill: var(--muted);
+}
+
+.archive-orb .orb-core {
+  position: relative;
+  width: 64%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--accent-line);
+  background: radial-gradient(circle at 32% 28%, var(--accent-soft), rgba(8, 9, 11, .75) 70%);
+  box-shadow: 0 0 70px rgba(19, 200, 165, .16), inset 0 0 40px rgba(19, 200, 165, .08);
+  transition: transform .35s cubic-bezier(.22, .61, .36, 1), background .35s, box-shadow .35s;
+}
+
+.archive-orb .orb-path {
+  font-family: var(--mono);
+  font-size: clamp(20px, 2.4vw, 28px);
+  font-weight: 500;
+  color: var(--accent);
+  transition: color .35s;
+}
+
+.archive-orb .orb-sub {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--muted);
+  transition: color .35s;
+}
+
+.archive-orb:hover .orb-core,
+.archive-orb:focus-visible .orb-core {
+  transform: scale(1.06);
+  background: var(--accent);
+  box-shadow: 0 0 110px rgba(19, 200, 165, .45);
+}
+
+.archive-orb:hover .orb-path,
+.archive-orb:hover .orb-sub,
+.archive-orb:focus-visible .orb-path,
+.archive-orb:focus-visible .orb-sub {
+  color: var(--accent-ink);
+}
+
+.archive-orb:hover .orb-ring {
+  animation-duration: 12s;
+}
+
+@media(max-width:920px) {
+  .archive-orb.fadeword {
+    width: min(260px, 80%);
+  }
+}
+
 /* portrait */
 .portrait {
   position: relative;

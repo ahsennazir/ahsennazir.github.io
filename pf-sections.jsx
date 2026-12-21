@@ -47,16 +47,16 @@ function Hero() {
             <span className="fadeword t" style={{ animationDelay: '.55s' }}>{accent}</span>
           </h1>
         </div>
-        <div className="portrait fadeword" style={{ animationDelay: '.5s' }}>
-          <span className="badge"><span className="pd"></span>Available</span>
-          <div className="frame">
-            <img className="portrait-photo" src="assets/ahsen.png" alt="Ahsen Nazir" />
-            <div className="tint"></div>
-            <div className="tint2"></div>
-          </div>
-          <span className="corner tl"></span><span className="corner tr"></span>
-          <span className="corner bl"></span><span className="corner br"></span>
-        </div>
+        <a className="archive-orb fadeword" href="archive/" style={{ animationDelay: '.5s' }} aria-label="Open the academic archive">
+          <svg className="orb-ring" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><path id="orbPath" d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0" /></defs>
+            <text><textPath href="#orbPath" textLength="520" lengthAdjust="spacing">PUBLICATIONS · RESEARCH · TEACHING · ACADEMIC RECORD · </textPath></text>
+          </svg>
+          <span className="orb-core">
+            <span className="orb-path">/archive</span>
+            <span className="orb-sub">the academic side ↗</span>
+          </span>
+        </a>
         <div className="hero-bottom">
           <p className="bio fadeword" style={{ animationDelay: '.7s' }} dangerouslySetInnerHTML={{ __html: PF.bio.replace('production AI platforms', '<b>production AI platforms</b>') }}></p>
           <div className="hero-cta fadeword" style={{ animationDelay: '.8s' }}>
