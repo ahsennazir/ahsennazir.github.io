@@ -315,7 +315,7 @@ function Experience() {
           {PF.experience.map((x, i) => (
             <div className="xp reveal" key={i}>
               <div className="when">
-                <div className="logo">{x.logo ? <img src={x.logo} alt={x.co} /> : <span className="initials">{x.initials}</span>}</div>
+                <div className={"logo" + (x.logoFill ? " fill" : "")}>{x.logo ? <img src={x.logo} alt={x.co} /> : <span className="initials">{x.initials}</span>}</div>
                 {x.date}{x.loc ? <span className="loc">{x.loc}</span> : null}
               </div>
               <div>
