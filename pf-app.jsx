@@ -1,10 +1,10 @@
 /* ===== Ahsen Nazir Portfolio — app shell, reveal, tweaks ===== */
 
 const ACCENTS = {
-  Teal:   { a:"#13c8a5", a2:"#5eead4", ink:"#031f1a", soft:"rgba(19,200,165,.14)", line:"rgba(19,200,165,.40)" },
-  Violet: { a:"#8b7bff", a2:"#c0b6ff", ink:"#0c0820", soft:"rgba(139,123,255,.16)", line:"rgba(139,123,255,.42)" },
-  Amber:  { a:"#f3b13e", a2:"#ffd98a", ink:"#241803", soft:"rgba(243,177,62,.15)",  line:"rgba(243,177,62,.42)" },
-  Ice:    { a:"#46c2ff", a2:"#a7e3ff", ink:"#021825", soft:"rgba(70,194,255,.15)",  line:"rgba(70,194,255,.42)" },
+  Teal:   { a:"#2f7d6d", a2:"#4f9a89", ink:"#fbfaf6", soft:"rgba(47,125,109,.09)",  line:"rgba(47,125,109,.28)" },
+  Violet: { a:"#5b4bc4", a2:"#7d70d6", ink:"#fbfaf6", soft:"rgba(91,75,196,.09)",   line:"rgba(91,75,196,.28)" },
+  Amber:  { a:"#a86f12", a2:"#c48a2c", ink:"#fbfaf6", soft:"rgba(168,111,18,.09)",  line:"rgba(168,111,18,.28)" },
+  Ice:    { a:"#2f6f9e", a2:"#4f8bb8", ink:"#fbfaf6", soft:"rgba(47,111,158,.09)",  line:"rgba(47,111,158,.28)" },
 };
 
 const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
