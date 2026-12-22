@@ -47,9 +47,9 @@ window.PF = {
         "Evaluates prefix-cache reuse and request-level routing",
       ],
       metrics: [
-        { v: "94.7%", name: "TTFT reduction", d: "Warm vs. cold KV-aware", },
-        { v: "41.9%", name: "Latency reduction", d: "Warm vs. cold KV-aware", },
-        { v: "100%", name: "Routing accuracy", d: "Observed cache-affinity decisions", },
+        { v: "94.7%", name: "TTFT reduction", d: "Warm vs. cold KV-aware", badge: "Measured" },
+        { v: "41.9%", name: "Latency reduction", d: "Warm vs. cold KV-aware", badge: "Measured" },
+        { v: "100%", name: "Routing accuracy", d: "Observed cache-affinity decisions", badge: "Measured" },
       ],
       stack: ["NVIDIA Dynamo", "vLLM", "Python", "gRPC", "Prometheus", "Grafana", "Azure"],
       link: "https://github.com/ahsennazir/dynamo-bench",

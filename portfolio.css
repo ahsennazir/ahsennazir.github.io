@@ -1050,7 +1050,12 @@ body.no-motion * {
 
 @media(max-width:920px) {
   .lex-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lex-l,
+  .lex-r {
+    min-width: 0;
   }
 
   .lex-r {
@@ -1061,6 +1066,66 @@ body.no-motion * {
 
   .lex-l {
     padding: 40px 28px;
+  }
+}
+
+@media(max-width:520px) {
+  .lex-l {
+    padding: 30px 20px;
+  }
+
+  .lex-l h3 {
+    font-size: clamp(34px, 11vw, 44px);
+  }
+
+  .lex-l .desc {
+    font-size: 16px;
+  }
+
+  .lex-r {
+    padding: 24px 16px;
+    gap: 16px;
+  }
+
+  .browser .bar .url {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .browser image-slot {
+    height: 210px;
+  }
+
+  .lex-metrics {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .lex-metrics .lm {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "head name" "head delta";
+    column-gap: 16px;
+    row-gap: 2px;
+    align-items: center;
+    padding: 12px 14px;
+  }
+
+  .lex-metrics .lm-head {
+    grid-area: head;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .lex-metrics .lm-name {
+    grid-area: name;
+  }
+
+  .lex-metrics .lm-delta {
+    grid-area: delta;
   }
 }
 
