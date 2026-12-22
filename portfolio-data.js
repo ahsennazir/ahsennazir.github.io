@@ -217,7 +217,7 @@ window.PF = {
 
   experience: [
     {
-      role: "Founding Systems Engineer", co: "NorthCorp Labs", loc: "ncorplabs.com", date: "Apr 2026 - Present", logo: "assets/northcorp.png", logoFill: true,
+      role: "Founder", co: "NorthCorp Labs", loc: "ncorplabs.com", date: "Apr 2026 - Present", logo: "assets/northcorp.png", logoFill: true,
       bullets: [
         "Own technical direction end to end: architecture, technical calls & delivery",
         "Build efficient AI systems: LLM inference serving, GPU profiling, benchmarking & optimization",
