@@ -219,7 +219,7 @@ window.PF = {
     {
       role: "Founder", co: "NorthCorp Labs", loc: "ncorplabs.com", date: "Apr 2026 - Present", logo: "assets/northcorp.png", logoFill: true,
       bullets: [
-        "Own technical direction end to end: architecture, technical calls & delivery",
+        "Founded and run an internet-based venture focused on efficient AI systems",
         "Build efficient AI systems: LLM inference serving, GPU profiling, benchmarking & optimization",
         "Deploy and operate AI workloads on cloud GPU infrastructure",
       ],
