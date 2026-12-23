@@ -137,6 +137,7 @@
   .gen .arch { padding-top: 20px; font-style: italic; color: var(--muted); font-size: 15.5px; }
   .gen .arch span { font-style: normal; color: var(--faint); font-size: 13.5px; margin-left: 4px; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .gen:first-child .chips, .gen:last-child .chips { flex-direction: column; align-items: flex-start; }
   .chip {
     font-size: 15.5px; padding: 1px 9px; border: 1px solid var(--rule); background: #fff;
     display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap;
@@ -149,6 +150,8 @@
   .compute-foot .key { display: inline-flex; align-items: center; gap: 6px; margin-right: 14px; }
   .compute-foot .sq { width: 6px; height: 6px; border: 1px solid var(--muted); display: inline-block; }
   .compute-foot .sq.f { background: var(--ink); border-color: var(--ink); }
+  .compute-foot .sq.e { border-radius: 50%; }
+  .chip.edge::before { border-radius: 50%; }
 
   footer { margin-top: 28px; padding-top: 8px; border-top: 1px solid var(--rule); color: var(--faint); font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 
@@ -217,11 +220,11 @@
   </ul>
 
   <h2>FLOPs &amp; Silicon</h2>
-  <p class="compute-lede">Hardware I have trained, served and profiled models on, across three NVIDIA GPU generations.</p>
+  <p class="compute-lede">Hardware I have trained, served and profiled models on, from data-centre GPUs to edge devices, across three NVIDIA generations.</p>
   <div class="gens">
     <div class="gen">
       <div class="arch">Volta <span>2017</span></div>
-      <div class="chips"><span class="chip dc">V100</span></div>
+      <div class="chips"><span class="chip dc">V100</span><span class="chip edge">Jetson Xavier NX</span></div>
     </div>
     <div class="gen">
       <div class="arch">Ampere <span>2020</span></div>
@@ -238,7 +241,7 @@
     </div>
   </div>
   <div class="compute-foot">
-    <span><span class="key"><span class="sq f"></span>data centre</span><span class="key"><span class="sq"></span>workstation</span></span>
+    <span><span class="key"><span class="sq f"></span>data centre</span><span class="key"><span class="sq"></span>workstation</span><span class="key"><span class="sq e"></span>edge</span></span>
     <span>Kernel- and system-level profiling with NVIDIA Nsight Systems</span>
   </div>
 
