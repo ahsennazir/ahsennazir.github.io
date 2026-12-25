@@ -148,6 +148,7 @@ function LexForge() {
 
 function Projects() {
   const [expanded, setExpanded] = useState(false);
+  const [open, setOpen] = useState(null);
   const gridRef = useRef(null);
   const initialCount = 8;
   const visibleProjects = expanded ? PF.projects : PF.projects.slice(0, initialCount);
@@ -180,11 +181,16 @@ function Projects() {
           <p className="lead">Production AI across vision, language, and generative systems, built end-to-end from model to deployment.</p>
         </div>
         <div className="proj-grid" ref={gridRef}>
-          {visibleProjects.map((p, i) => {
-            const CardTag = p.link ? "a" : "article";
-            const cardProps = p.link ? { href: p.link, target: "_blank", rel: "noopener" } : {};
-            return (
-            <CardTag className={"pcard reveal" + (" d" + (i % 3 + 1))} {...cardProps} key={i}>
+          {visibleProjects.map((p, i) => (
+            <article
+              className={"pcard reveal" + (" d" + (i % 3 + 1))}
+              key={i}
+              role="button"
+              tabIndex={0}
+              aria-label={"Show details: " + p.title}
+              onClick={() => setOpen(p)}
+              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpen(p); } }}
+            >
               <div className="thumb">
                 <img src={p.img} alt={p.title} loading="lazy" />
               </div>
@@ -194,11 +200,14 @@ function Projects() {
                   <p className="pdesc">{p.desc}</p>
                   <div className="tags">{p.tags.slice(0, 3).map((t, j) => <span key={j}>{t}</span>)}</div>
                 </div>
-                {p.link ? <span className="plink"><span className="plabel">View</span><span className="ar">↗</span></span> : null}
+                {p.link ? (
+                  <a className="plink" href={p.link} target="_blank" rel="noopener" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+                    <span className="plabel">View</span><span className="ar">↗</span>
+                  </a>
+                ) : null}
               </div>
-            </CardTag>
-          );
-          })}
+            </article>
+          ))}
         </div>
         {hiddenCount > 0 ? (
           <div className="project-more reveal">
@@ -209,7 +218,55 @@ function Projects() {
           </div>
         ) : null}
       </div>
+      {open ? <ProjectModal p={open} onClose={() => setOpen(null)} /> : null}
     </section>
+  );
+}
+
+function ProjectModal({ p, onClose }) {
+  const closeRef = useRef(null);
+  useEffect(() => {
+    const prevFocus = document.activeElement;
+    const onKey = (e) => { if (e.key === "Escape") onClose(); };
+    document.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current && closeRef.current.focus();
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+      prevFocus && prevFocus.focus && prevFocus.focus();
+    };
+  }, []);
+  const tags = p.stack && p.stack.length ? p.stack : p.tags;
+  return ReactDOM.createPortal(
+    <div className="pmodal" onClick={onClose}>
+      <div className="pmodal-card" role="dialog" aria-modal="true" aria-label={p.title} onClick={(e) => e.stopPropagation()}>
+        <button className="pmodal-x" type="button" ref={closeRef} onClick={onClose} aria-label="Close">×</button>
+        <div className="pmodal-img"><img src={p.img} alt={p.title} /></div>
+        <div className="pmodal-body">
+          {p.tag ? <div className="pmodal-kicker">{p.tag}</div> : null}
+          <h3>{p.title}</h3>
+          {p.sub ? <div className="pmodal-sub">{p.sub}</div> : null}
+          <p className="pmodal-desc">{p.desc}</p>
+          {p.highlights && p.highlights.length ? (
+            <ul className="pmodal-hl">{p.highlights.map((h, j) => <li key={j}>{h}</li>)}</ul>
+          ) : null}
+          {p.metrics && p.metrics.length ? (
+            <div className="pmodal-metrics">
+              {p.metrics.map((m, j) => (
+                <div className="pm" key={j}><b>{m.v}</b><span>{m.name}</span>{m.d ? <em>{m.d}</em> : null}</div>
+              ))}
+            </div>
+          ) : null}
+          <div className="tags">{tags.map((t, j) => <span key={j}>{t}</span>)}</div>
+          {p.link ? (
+            <a className="btn primary pmodal-go" href={p.link} target="_blank" rel="noopener">Open project <span className="ar">↗</span></a>
+          ) : null}
+        </div>
+      </div>
+    </div>,
+    document.body
   );
 }
 

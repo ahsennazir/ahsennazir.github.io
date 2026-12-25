@@ -1267,6 +1267,194 @@ body.no-motion * {
   color: var(--accent-ink);
 }
 
+.pcard {
+  cursor: pointer;
+}
+
+.pcard:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- project detail popup ---------- */
+.pmodal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(29, 31, 30, .42);
+  backdrop-filter: blur(6px);
+  animation: pmFade .25s ease;
+}
+
+.pmodal-card {
+  position: relative;
+  width: min(860px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 30px 80px rgba(30, 30, 20, .25);
+  animation: pmRise .3s cubic-bezier(.22, .61, .36, 1);
+}
+
+.pmodal-img {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+}
+
+.pmodal-img img {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+}
+
+.pmodal-body {
+  padding: 26px 30px 30px;
+}
+
+.pmodal-kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.pmodal-body h3 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+}
+
+.pmodal-sub {
+  margin-top: 4px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.pmodal-desc {
+  margin: 14px 0 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.pmodal-hl {
+  margin: 14px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.pmodal-hl li::marker {
+  color: var(--accent);
+}
+
+.pmodal-metrics {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.pmodal-metrics .pm {
+  border: 1px solid var(--accent-line);
+  background: var(--accent-soft);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pmodal-metrics b {
+  font-size: 22px;
+  color: var(--accent);
+}
+
+.pmodal-metrics span {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.pmodal-metrics em {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.pmodal-body .tags {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.pmodal-body .tags span {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid var(--accent-line);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+.pmodal-go {
+  margin-top: 22px;
+  display: inline-flex;
+  gap: 8px;
+}
+
+.pmodal-x {
+  position: sticky;
+  top: 12px;
+  float: right;
+  margin: 12px 12px -52px 0;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, .94);
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(40, 40, 30, .12);
+}
+
+.pmodal-x:hover {
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+
+@keyframes pmFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pmRise { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+
+@media(max-width:600px) {
+  .pmodal { padding: 10px; align-items: flex-end; }
+  .pmodal-card { max-height: calc(100vh - 20px); border-radius: 16px; }
+  .pmodal-body { padding: 20px 18px 24px; }
+  .pmodal-body h3 { font-size: 21px; }
+  .pmodal-img img { max-height: 260px; }
+}
+
 .project-more {
   display: flex;
   justify-content: center;
