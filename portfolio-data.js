@@ -262,6 +262,7 @@ window.PF = {
       { id: "pursuit-1", src: "assets/pursuit-1.png", cap: "Seminars" },
       { id: "pursuit-2", src: "assets/pursuit-2.png", cap: "Speaking" },
       { id: "pursuit-3", src: "assets/pursuit-3.png", cap: "On the field" },
+      { id: "pursuit-golf", src: "assets/pursuit-golf.jpg", cap: "On the green" },
       { id: "pursuit-5", src: "assets/pursuit-5.png", cap: "Off-grid" },
       { id: "pursuit-6", src: "assets/pursuit-6.png", cap: "In the Zone" },
       { id: "pursuit-7", src: "assets/pursuit-7.png", cap: "Travels" },
