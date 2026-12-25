@@ -1138,9 +1138,10 @@ body.no-motion * {
 
 .pcard {
   position: relative;
-  display: flex;
-  align-items: stretch;
-  min-height: 158px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 38%;
+  min-height: 200px;
+  padding: 10px;
   border: 1px solid var(--border);
   border-radius: 16px;
   overflow: hidden;
@@ -1154,80 +1155,42 @@ body.no-motion * {
   box-shadow: 0 22px 50px rgba(60, 55, 40, .10), 0 0 40px rgba(47, 125, 109, .06);
 }
 
-/* full-bleed image background */
+/* image panel on the right, shown uncovered */
 .pcard .thumb {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
   overflow: hidden;
+  border-radius: 10px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
 }
 
 .pcard .thumb img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(.85) contrast(1.02);
-  transition: transform .7s cubic-bezier(.22, .61, .36, 1), filter .5s;
+  transition: transform .7s cubic-bezier(.22, .61, .36, 1);
 }
 
 .pcard:hover .thumb img {
-  transform: scale(1.06);
-  filter: saturate(1) contrast(1.04);
-}
-
-/* tint: dark on the left for legibility + accent wash */
-.pcard .thumb::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(247, 246, 242, .96) 0%, rgba(247, 246, 242, .92) 50%, rgba(247, 246, 242, .72) 72%, rgba(247, 246, 242, .1) 100%);
-  pointer-events: none;
-  transition: opacity .5s;
-}
-
-.pcard:hover .thumb::after {
-  opacity: .92;
-}
-
-.pcard h3,
-.pcard .pdesc,
-.pcard .plink .plabel {
-  text-shadow: 0 0 10px rgba(247, 246, 242, .95), 0 0 2px rgba(247, 246, 242, .9);
-}
-
-.pcard .pnum {
-  position: absolute;
-  top: 16px;
-  left: 18px;
-  z-index: 2;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: .12em;
-  color: var(--accent);
-  background: rgba(255, 255, 255, .85);
-  border: 1px solid var(--accent-line);
-  padding: 5px 10px;
-  border-radius: 7px;
-  backdrop-filter: blur(4px);
+  transform: scale(1.04);
 }
 
 .pcard .body {
-  position: relative;
-  z-index: 1;
-  flex: 1;
+  grid-column: 1;
+  grid-row: 1;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 34px;
-  padding: 24px 32px 24px 64px;
-}
-
-.pcard .rb-main {
-  max-width: 760px;
+  flex-direction: column;
+  justify-content: center;
+  padding: 18px 26px 18px 18px;
+  min-width: 0;
 }
 
 .pcard h3 {
-  font-size: 23px;
+  font-size: 21px;
   font-weight: 600;
   letter-spacing: -.02em;
   line-height: 1.2;
@@ -1241,16 +1204,15 @@ body.no-motion * {
   line-height: 1.5;
   color: var(--muted);
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  max-width: 680px;
 }
 
 .pcard .tags {
   margin-top: 14px;
   display: flex;
-  gap: 8px;
+  gap: 7px;
   flex-wrap: wrap;
 }
 
@@ -1261,13 +1223,17 @@ body.no-motion * {
   text-transform: uppercase;
   color: var(--accent);
   border: 1px solid var(--accent-line);
-  background: rgba(255, 255, 255, .82);
+  background: var(--accent-soft);
   border-radius: 999px;
   padding: 4px 10px;
 }
 
+/* view button sits on the image corner */
 .pcard .plink {
-  flex-shrink: 0;
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2;
   font-family: var(--mono);
   font-size: 11px;
   letter-spacing: .12em;
@@ -1278,25 +1244,20 @@ body.no-motion * {
   gap: 10px;
   padding: 4px 4px 4px 14px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, .9);
+  background: rgba(255, 255, 255, .94);
   border: 1px solid var(--accent-line);
-  box-shadow: 0 4px 14px rgba(40, 40, 30, .08);
-}
-
-.pcard .plink .plabel {
-  opacity: .9;
+  box-shadow: 0 4px 14px rgba(40, 40, 30, .12);
 }
 
 .pcard .plink .ar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 30px;
+  height: 30px;
   border: 1px solid var(--accent-line);
   border-radius: 50%;
-  background: rgba(255, 255, 255, .85);
-  font-size: 16px;
+  font-size: 14px;
   transition: transform .3s, background .3s, color .3s;
 }
 
@@ -1360,17 +1321,21 @@ body.no-motion * {
 
 @media(max-width:780px) {
   .pcard {
+    grid-template-columns: 1fr;
     min-height: 0;
+    padding: 8px;
+  }
+
+  .pcard .thumb {
+    grid-column: 1;
+    grid-row: 1;
+    aspect-ratio: 2 / 1;
   }
 
   .pcard .body {
-    align-items: center;
-    padding: 20px 16px;
-    gap: 16px;
-  }
-
-  .pcard .pnum {
-    display: none;
+    grid-column: 1;
+    grid-row: 2;
+    padding: 16px 10px 12px;
   }
 
   .pcard h3 {
@@ -1378,28 +1343,21 @@ body.no-motion * {
   }
 
   .pcard .pdesc {
-    -webkit-line-clamp: 3;
     font-size: 13px;
+  }
+
+  .pcard .plink {
+    right: 16px;
+    bottom: auto;
+    top: 16px;
   }
 
   .pcard .plink .plabel {
     display: none;
   }
 
-  .pcard .thumb::after {
-    background: linear-gradient(90deg, rgba(247, 246, 242, .95) 0%, rgba(247, 246, 242, .88) 60%, rgba(247, 246, 242, .55) 100%);
-  }
-
   .pcard .plink {
-    padding: 0;
-    border: 0;
-    background: transparent;
-    box-shadow: none;
-  }
-
-  .pcard .plink .ar {
-    width: 38px;
-    height: 38px;
+    padding: 3px;
   }
 
   .project-toggle {
@@ -1412,21 +1370,8 @@ body.no-motion * {
   .proj-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-
-  .pcard .body {
-    padding: 24px 28px 24px 64px;
-    gap: 22px;
-  }
-
-  .pcard .rb-main {
-    max-width: none;
-  }
-
-  .pcard .pdesc {
-    max-width: none;
-    -webkit-line-clamp: 3;
-  }
 }
+
 
 /* ============================ SKILLS ============================ */
 .skills-grid {

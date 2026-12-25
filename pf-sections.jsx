@@ -188,12 +188,11 @@ function Projects() {
               <div className="thumb">
                 <img src={p.img} alt={p.title} loading="lazy" />
               </div>
-              <span className="pnum">{String(i + 1).padStart(2, '0')}</span>
               <div className="body">
                 <div className="rb-main">
                   <h3>{p.title}</h3>
                   <p className="pdesc">{p.desc}</p>
-                  <div className="tags">{p.tags.map((t, j) => <span key={j}>{t}</span>)}</div>
+                  <div className="tags">{p.tags.slice(0, 3).map((t, j) => <span key={j}>{t}</span>)}</div>
                 </div>
                 {p.link ? <span className="plink"><span className="plabel">View</span><span className="ar">↗</span></span> : null}
               </div>

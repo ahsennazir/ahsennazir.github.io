@@ -223,36 +223,41 @@ window.PF = {
 
   experience: [
     {
-      role: "Founder", co: "NorthCorp Labs", loc: "ncorplabs.com", date: "Apr 2026 - Present", logo: "assets/northcorp.png", logoFill: true,
+      role: "Independent Researcher", co: "NorthCorp Labs (self-employed)", loc: "Islamabad (remote) · ncorplabs.com", date: "Apr 2026 - Present", logo: "assets/northcorp.png", logoFill: true,
       bullets: [
-        "Founded and run an internet-based venture focused on efficient AI systems",
-        "Build efficient AI systems: LLM inference serving, GPU profiling, benchmarking & optimization",
-        "Deploy and operate AI workloads on cloud GPU infrastructure",
+        "Independent practice in efficient AI systems: LLM inference, GPU profiling, benchmarking & cloud deployment",
+        "Dynamo Bench: compared KV-aware vs round-robin routing in NVIDIA Dynamo across four workers on Azure; under concurrent load, KV-aware routing cut time to first token by 41% for repeated prompts and 8% for random ones, with load fairness measured via Jain's index. Paper under review at The Journal of Supercomputing",
+        "Triton Inference Lab: custom GPU kernels for transformer inference; a fused RMSNorm kernel turns six kernels into one, cutting GPU time from 11.1 to 1.8 µs, 1.96× faster per call than PyTorch's native version",
+        "AI Autopsy: browser-based ONNX workbench linking a model's graph structure to its runtime profile across CUDA, Apple Silicon & WebGPU",
       ],
     },
     {
-      role: "Assistant Manager (AI) · Deep Learning Lab", co: "National Centre for Physics", loc: "Islamabad, PK", date: "Apr 2023 - Apr 2026", logo: "assets/aitec.png",
+      role: "Assistant Manager (Tech) · Deep Learning Lab", co: "National Centre for Physics", loc: "Islamabad, PK", date: "Apr 2023 - Apr 2026", logo: "assets/aitec.png",
       bullets: [
-        "Led UAV drone-imagery research on wheat head detection: field data acquisition, annotation & extensive detector studies",
-        "Deployed the resulting detection models for field-image analysis",
+        "Led research on wheat head detection from UAV imagery, from field data collection & annotation to controlled experiments & deployment",
         "Developed & deployed encoder-decoder OCR models for document digitization",
-        "Built REST APIs for model serving & deployed LLMs on in-house GPU infrastructure",
+        "Built REST APIs for model serving & deployed LLMs on in-house GPU servers",
+        "Deployed Qwen2.5-0.5B, quantized to 2-bit, on a Jetson Xavier NX for a robot",
+        "Taught short AI courses, gave a colloquium & served on national AI seminar committees",
       ],
     },
     {
-      role: "AI Engineer Intern", co: "Shenzhen AiMall Technology", loc: "Shenzhen, CN", date: "Dec 2024 - Feb 2025", logo: "assets/aimall.png",
+      role: "AI Trainee (visiting, from NCP)", co: "Shenzhen AiMall Technology Co., Ltd.", loc: "Shenzhen, CN", date: "Dec 2024 - Feb 2025", logo: "assets/aimall.png",
       bullets: [
-        "Built Stable Diffusion image-animation pipelines from pose + audio inputs",
-        "Optimized ComfyUI workflows (FaceAlignment, MediaPipe, InsightFace) for stability",
-        "Cut memory use 50% via model offloading; multi-GPU DiT-style parallelization across 2 GPUs",
+        "Diffusion-based image animation from pose & audio",
+        "Memory offloading & multi-GPU parallelization for large models",
       ],
     },
     {
-      role: "AI Developer", co: "Freelance · Upwork", loc: "Remote", date: "Jun 2020 - Jun 2025", logo: "assets/upwork.png",
+      role: "AI Fellow", co: "National Centre for Physics", loc: "Islamabad, PK", date: "Jan - Mar 2023", logo: "assets/aitec.png",
       bullets: [
-        "Deployed DL models supporting 1000+ concurrent inference requests in production",
-        "Built secure, rate-limited AI APIs with auth & controlled model exposure",
-        "Delivered end-to-end AI for clients across the USA, Japan & Malaysia",
+        "Full-time AI Fellowship Course; ranked first in the cohort, which led to appointment at NCP",
+      ],
+    },
+    {
+      role: "Independent AI Developer", co: "Freelance", loc: "Remote", date: "2020 - 2025", logo: "assets/upwork.png",
+      bullets: [
+        "Computer vision & NLP systems for clients in the USA, Japan & Malaysia",
       ],
     },
   ],
