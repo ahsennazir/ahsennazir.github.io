@@ -58,6 +58,13 @@ window.PF = {
       wide: true,
     },
     {
+      title: "Triton Inference Lab",
+      desc: "Custom Triton GPU kernels for transformer inference. A fused RMSNorm kernel turns six kernels into one, cutting GPU time from 11.1 to 1.8 µs (Nsight) and running 1.96× faster per call than PyTorch's native version.",
+      img: "assets/triton-nsight.jpg",
+      tags: ["Triton", "GPU Kernels", "Nsight Systems"],
+      link: "https://github.com/ahsennazir/triton-inference-lab",
+    },
+    {
       title: "AI Autopsy",
       name: "AI Autopsy",
       tag: "Latest Release · Live",
