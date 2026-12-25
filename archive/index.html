@@ -69,6 +69,9 @@
   h3 { font-weight: 500; font-style: italic; font-size: 16px; color: var(--muted); margin: 10px 0 6px; }
 
   ul.plain { list-style: none; margin: 0; padding: 0; }
+  ul.skills li { display: grid; grid-template-columns: 11.5em 1fr; gap: 12px; padding: 3px 0; }
+  ul.skills .sk { color: #777; font-variant: small-caps; letter-spacing: .03em; }
+  @media (max-width: 600px) { ul.skills li { grid-template-columns: 1fr; gap: 0; padding: 5px 0; } }
   ul.bullets { margin: 2px 0 0; padding-left: 18px; }
   ul.bullets li { margin: 0; }
 
@@ -265,6 +268,7 @@
       <div class="ptitle">Detecting Unseen Network Attacks with a Class-Weighted Deep Ensemble and WGAN-Based Data Balancing</div>
       <div class="authors"><strong>A. Nazir</strong>, M. Sattar, K. Safdar</div>
       <div><span class="venue">Journal of Network and Systems Management</span> (Springer), 2026 <span class="status">Editorial assignment</span></div>
+      <div class="meta">Extends the MS thesis.</div>
     </div>
   </div>
 
@@ -331,9 +335,10 @@
     <div class="what">
       <div class="title">MS Computer Science</div>
       <div class="sub">Pakistan Institute of Engineering and Applied Sciences (PIEAS), Islamabad</div>
-      <div class="note">CGPA 3.65 / 4.00 · IT Endowment Scholarship (fully funded) · Research in deep neural networks</div>
+      <div class="note">CGPA 3.65 / 4.00, fully funded by the IT Endowment Scholarship.</div>
+      <div class="note">Thesis: <em>Network Intrusion Detection System (NIDS) using AI Techniques</em>. A deep ensemble of CNN, MLP and LSTM networks, using cost-sensitive learning and deployed in a simulated network. Supervisor Dr. Mohsin Sattar, co-supervisor Dr. Kamran Safdar.</div>
     </div>
-    <div class="when">2021 – 2022</div>
+    <div class="when">Feb 2021 – Nov 2022</div>
   </div>
   <div class="entry">
     <div class="what">
@@ -341,7 +346,7 @@
       <div class="sub">Bahria University, Islamabad Campus</div>
       <div class="note">Distinction in final-year project</div>
     </div>
-    <div class="when">2015 – 2020</div>
+    <div class="when">Sep 2015 – Feb 2020</div>
   </div>
 
   <h2>Research &amp; Professional Experience</h2>
@@ -404,14 +409,14 @@
   <div class="entry">
     <div class="what">
       <div class="title">Instructor, Basic Course on Artificial Intelligence</div>
-      <div class="sub">AITeC, National Centre for Physics, Islamabad</div>
+      <div class="sub">National Centre for Physics, Islamabad</div>
     </div>
     <div class="when">Feb 2025</div>
   </div>
   <div class="entry">
     <div class="what">
       <div class="title">Instructor, Advanced Workshop on Machine &amp; Deep Learning and Computer Vision</div>
-      <div class="sub">AITeC, National Centre for Physics, Islamabad</div>
+      <div class="sub">National Centre for Physics, Islamabad</div>
     </div>
     <div class="when">Aug 2024</div>
   </div>
@@ -427,7 +432,7 @@
   <div class="entry">
     <div class="what">
       <div class="title">AI Fellowship, ranked first in cohort</div>
-      <div class="sub">AITeC, National Centre for Physics</div>
+      <div class="sub">National Centre for Physics</div>
     </div>
     <div class="when">2023</div>
   </div>
@@ -452,14 +457,14 @@
   <div class="entry">
     <div class="what">
       <div class="title">Organizing Committee, 3rd National Artificial Intelligence Seminar (NAIS-2024)</div>
-      <div class="sub">AITeC, National Centre for Physics, Islamabad</div>
+      <div class="sub">National Centre for Physics, Islamabad</div>
     </div>
     <div class="when">Jul 2024</div>
   </div>
   <div class="entry">
     <div class="what">
       <div class="title">Organizing Committee, 2nd National Artificial Intelligence Seminar (NAIS-2023)</div>
-      <div class="sub">AITeC, National Centre for Physics, Islamabad</div>
+      <div class="sub">National Centre for Physics, Islamabad</div>
     </div>
     <div class="when">Jun 2023</div>
   </div>
@@ -489,7 +494,7 @@
   <div class="entry">
     <div class="what">
       <div class="title">International Symposium on AI, Medical Imaging and Pattern Recognition (ISAIMP-2023)</div>
-      <div class="sub">AITeC, National Centre for Physics, Islamabad · participant and poster presenter</div>
+      <div class="sub">National Centre for Physics, Islamabad · participant and poster presenter</div>
     </div>
     <div class="when">Jul 2023</div>
   </div>
@@ -502,6 +507,13 @@
   </div>
 
   <h2>Selected Technical Work</h2>
+  <div class="entry">
+    <div class="what">
+      <div class="title">Triton Inference Lab</div>
+      <div class="note">Custom GPU kernels for transformer inference. A fused RMSNorm kernel turns six kernels into one, cutting GPU time from 11.1 to 1.8 µs, and is 1.96× faster per call than PyTorch's native version.</div>
+    </div>
+    <div class="when">2026</div>
+  </div>
   <div class="entry">
     <div class="what">
       <div class="title"><a href="https://github.com/ahsennazir/dynamo-bench" target="_blank" rel="noopener">Dynamo Bench</a></div>
@@ -530,6 +542,15 @@
     </div>
     <div class="when"></div>
   </div>
+
+
+  <h2>Skills</h2>
+  <ul class="plain skills">
+    <li><span class="sk">Languages &amp; frameworks</span>Python, PyTorch, Triton, CUDA C++</li>
+    <li><span class="sk">Serving &amp; systems</span>vLLM, NVIDIA Dynamo, Docker, Linux, Git, Azure</li>
+    <li><span class="sk">Profiling</span>NVIDIA Nsight Systems</li>
+    <li><span class="sk">Hardware</span>V100, A100, L40S, RTX 3090 ×2 (NVLink), RTX A4000, RTX A2000, RTX 4070 Ti, Jetson Xavier NX</li>
+  </ul>
 
   <h2>Certifications</h2>
   <ul class="plain">

@@ -47,9 +47,9 @@ window.PF = {
         "Evaluates prefix-cache reuse and request-level routing",
       ],
       metrics: [
-        { v: "94.7%", name: "TTFT reduction", d: "Warm vs. cold KV-aware", badge: "Measured" },
-        { v: "41.9%", name: "Latency reduction", d: "Warm vs. cold KV-aware", badge: "Measured" },
-        { v: "100%", name: "Routing accuracy", d: "Observed cache-affinity decisions", badge: "Measured" },
+        { v: "41%", name: "TTFT reduction", d: "Repeated prompts, concurrent load", badge: "Measured" },
+        { v: "8%", name: "TTFT reduction", d: "Random prompts, concurrent load", badge: "Measured" },
+        { v: "4", name: "Workers on Azure", d: "Load fairness via Jain's index", badge: "Setup" },
       ],
       stack: ["NVIDIA Dynamo", "vLLM", "Python", "gRPC", "Prometheus", "Grafana", "Azure"],
       link: "https://github.com/ahsennazir/dynamo-bench",
@@ -255,14 +255,14 @@ window.PF = {
       ],
     },
     {
-      role: "Independent AI Developer", co: "Freelance", loc: "Remote", date: "2020 - 2025", logo: "assets/upwork.png",
+      role: "Independent AI Developer", co: "Freelance", loc: "Remote", date: "2020 - 2025", initials: "FL",
       bullets: [
         "Computer vision & NLP systems for clients in the USA, Japan & Malaysia",
       ],
     },
   ],
   education: [
-    { school: "PIEAS", deg: "MSc Computer Science", dur: "Feb 2021 - Nov 2022 · CGPA 3.65/4.0", note: "IT Endowment Scholarship awardee (fully funded) · Deep Neural Networks research", logo: "assets/pieas.jpg" },
+    { school: "PIEAS", deg: "MSc Computer Science", dur: "Feb 2021 - Nov 2022 · CGPA 3.65/4.0", note: "IT Endowment Scholarship (fully funded) · Thesis: Network Intrusion Detection using a deep ensemble of CNN, MLP & LSTM", logo: "assets/pieas.jpg" },
     { school: "Bahria University, Islamabad", deg: "BSc Computer Science", dur: "Sep 2015 - Feb 2020", note: "Distinction in final-year project", logo: "assets/bahria.jpeg" },
   ],
 
