@@ -1981,11 +1981,11 @@ body.no-motion * {
   grid-row: span 2;
 }
 
-.col-card:nth-child(5) {
-  grid-column: span 2;
+.col-card:nth-child(4) {
+  grid-column: span 3;
 }
 
-.col-card:nth-child(6) {
+.col-card:nth-child(5) {
   grid-column: span 2;
 }
 
