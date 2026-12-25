@@ -84,7 +84,7 @@ window.PF = {
       wide: true,
     },
     {
-      title: "Local LLM on Jetson Xavier NX",
+      title: "On-Device SLM for Robotics (Jetson Xavier NX)",
       desc: "Ran a 2-bit quantized small language model (Qwen2.5 0.5B) fully on-device on a Jetson Xavier NX with llama.cpp, drawing 7.6 W in total, as the onboard language model for a ROS 2 robot.",
       img: "assets/jetson-llm.jpg",
       tags: ["Jetson Xavier NX", "llama.cpp", "2-bit Quantization", "ROS 2"],
