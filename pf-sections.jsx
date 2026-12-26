@@ -2,6 +2,11 @@
 const { useEffect, useRef, useState } = React;
 const PF = window.PF;
 
+/* analytics helpers (see analytics.js); safe no-ops if it failed to load */
+const track = (name, params) => { if (window.pfTrack) window.pfTrack(name, params); };
+const linkType = (url) => (window.pfTrack ? window.pfTrack.linkType(url) : undefined);
+const slug = (s) => (window.pfTrack ? window.pfTrack.slug(s) : String(s));
+
 function Nav() {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -12,13 +17,13 @@ function Nav() {
   return (
     <header className={"nav" + (scrolled ? " scrolled" : "")}>
       <div className="row">
-        <a href="#top" className="brand"><span className="dot"></span>{PF.brand}</a>
+        <a href="#top" className="brand" data-track="navigation_click" data-t-link-text="home" data-t-link-location="top_nav"><span className="dot"></span>{PF.brand}</a>
         <nav>
-          <a href="#work">Work</a>
-          <a href="#skills">Skills</a>
-          <a href="#about">About</a>
+          <a href="#work" data-track="navigation_click" data-t-link-text="work" data-t-link-location="top_nav">Work</a>
+          <a href="#skills" data-track="navigation_click" data-t-link-text="skills" data-t-link-location="top_nav">Skills</a>
+          <a href="#about" data-track="navigation_click" data-t-link-text="about" data-t-link-location="top_nav">About</a>
         </nav>
-        <a href="#contact" className="navcta">Get in touch</a>
+        <a href="#contact" className="navcta" data-track="cta_click" data-t-cta-name="get_in_touch" data-t-link-location="top_nav">Get in touch</a>
       </div>
     </header>
   );
@@ -27,7 +32,7 @@ function Nav() {
 function Hero() {
   const { eyebrow, words, accent } = PF.heroHeadline;
   return (
-    <section className="hero" id="top">
+    <section className="hero" id="top" data-section="hero">
       <div className="hero-bg">
         <div className="hero-grid"></div>
         <div className="hero-glow"></div>
@@ -47,7 +52,7 @@ function Hero() {
             <span className="fadeword t" style={{ animationDelay: '.55s' }}>{accent}</span>
           </h1>
         </div>
-        <a className="archive-orb fadeword" href="archive/" style={{ animationDelay: '.5s' }} aria-label="Open the academic archive">
+        <a className="archive-orb fadeword" href="archive/" style={{ animationDelay: '.5s' }} aria-label="Open the academic archive" data-track="cta_click" data-t-cta-name="open_archive" data-t-link-location="hero">
           <svg className="orb-ring" viewBox="0 0 200 200" aria-hidden="true">
             <defs><path id="orbPath" d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0" /></defs>
             <text><textPath href="#orbPath" textLength="520" lengthAdjust="spacing">PUBLICATIONS · RESEARCH · TEACHING · ACADEMIC RECORD · </textPath></text>
@@ -60,8 +65,8 @@ function Hero() {
         <div className="hero-bottom">
           <p className="bio fadeword" style={{ animationDelay: '.7s' }} dangerouslySetInnerHTML={{ __html: PF.bio.replace('production AI platforms', '<b>production AI platforms</b>') }}></p>
           <div className="hero-cta fadeword" style={{ animationDelay: '.8s' }}>
-            <a href="#work" className="btn primary">View work <span className="ar">→</span></a>
-            <a href={PF.resume} target="_blank" rel="noopener" className="btn ghost">Résumé <span className="ar">↗</span></a>
+            <a href="#work" className="btn primary" data-track="cta_click" data-t-cta-name="view_work" data-t-link-location="hero">View work <span className="ar">→</span></a>
+            <a href={PF.resume} target="_blank" rel="noopener" className="btn ghost" data-track="resume_view" data-t-link-location="hero">Résumé <span className="ar">↗</span></a>
           </div>
           <div className="hero-meta fadeword" style={{ animationDelay: '.9s' }}>
             {PF.stats.map((s, i) => (
@@ -93,7 +98,7 @@ function LexForge() {
   const metrics = lf.metrics || [];
   const shot = lf.shot || lf.img;
   return (
-    <section className="lex" id="lexforge">
+    <section className="lex" id="lexforge" data-section="featured_project">
       <div className="wrap">
         <div className="lex-card reveal">
           <div className="lexglow"></div>
@@ -117,7 +122,7 @@ function LexForge() {
               </div>
               {lf.link ? (
                 <div className="lexcta">
-                  <a href={lf.link} target="_blank" rel="noopener" className="btn primary">View case study <span className="ar">↗</span></a>
+                  <a href={lf.link} target="_blank" rel="noopener" className="btn primary" data-track="project_link_click" data-t-project-name={name} data-t-link-type={linkType(lf.link)} data-t-link-location="featured_section">View case study <span className="ar">↗</span></a>
                 </div>
               ) : null}
             </div>
@@ -150,6 +155,10 @@ function Projects() {
   const [expanded, setExpanded] = useState(false);
   const [open, setOpen] = useState(null);
   const gridRef = useRef(null);
+  const openProject = (p, i) => {
+    setOpen(p);
+    track("select_content", { content_type: "project", content_id: slug(p.title), project_name: p.title, project_position: i + 1 });
+  };
   const initialCount = 8;
   const visibleProjects = expanded ? PF.projects : PF.projects.slice(0, initialCount);
   const hiddenCount = Math.max(PF.projects.length - initialCount, 0);
@@ -171,7 +180,7 @@ function Projects() {
   }, [visibleProjects.length]);
 
   return (
-    <section className="work" id="work">
+    <section className="work" id="work" data-section="projects">
       <div className="wrap">
         <div className="sec-head reveal">
           <div>
@@ -188,8 +197,8 @@ function Projects() {
               role="button"
               tabIndex={0}
               aria-label={"Show details: " + p.title}
-              onClick={() => setOpen(p)}
-              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpen(p); } }}
+              onClick={() => openProject(p, i)}
+              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openProject(p, i); } }}
             >
               <div className="thumb">
                 <img src={p.img} alt={p.title} loading="lazy" />
@@ -201,7 +210,7 @@ function Projects() {
                   <div className="tags">{p.tags.slice(0, 3).map((t, j) => <span key={j}>{t}</span>)}</div>
                 </div>
                 {p.link ? (
-                  <a className="plink" href={p.link} target="_blank" rel="noopener" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+                  <a className="plink" href={p.link} target="_blank" rel="noopener" data-track="project_link_click" data-t-project-name={p.title} data-t-link-type={linkType(p.link)} data-t-link-location="card_button" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
                     <span className="plabel">View</span><span className="ar">↗</span>
                   </a>
                 ) : null}
@@ -211,7 +220,7 @@ function Projects() {
         </div>
         {hiddenCount > 0 ? (
           <div className="project-more reveal">
-            <button className="btn ghost project-toggle" type="button" onClick={() => setExpanded(v => !v)} aria-expanded={expanded}>
+            <button className="btn ghost project-toggle" type="button" data-track="project_list_toggle" data-t-action={expanded ? "collapse" : "expand"} onClick={() => setExpanded(v => !v)} aria-expanded={expanded}>
               <span>{expanded ? "Show fewer projects" : "Show " + hiddenCount + " more project" + (hiddenCount === 1 ? "" : "s")}</span>
               <span className="toggle-mark">{expanded ? "-" : "+"}</span>
             </button>
@@ -261,7 +270,7 @@ function ProjectModal({ p, onClose }) {
           ) : null}
           <div className="tags">{tags.map((t, j) => <span key={j}>{t}</span>)}</div>
           {p.link ? (
-            <a className="btn primary pmodal-go" href={p.link} target="_blank" rel="noopener">Open project <span className="ar">↗</span></a>
+            <a className="btn primary pmodal-go" href={p.link} target="_blank" rel="noopener" data-track="project_link_click" data-t-project-name={p.title} data-t-link-type={linkType(p.link)} data-t-link-location="modal_button">Open project <span className="ar">↗</span></a>
           ) : null}
         </div>
       </div>
@@ -281,7 +290,7 @@ function Skills() {
     ob.observe(el); return () => ob.disconnect();
   }, []);
   return (
-    <section className="skills" id="skills">
+    <section className="skills" id="skills" data-section="skills">
       <div className="wrap">
         <div className="sec-head reveal">
           <div>
@@ -323,7 +332,7 @@ function Skills() {
 function Pursuits() {
   const p = PF.pursuits;
   return (
-    <section className="pursuits" id="pursuits">
+    <section className="pursuits" id="pursuits" data-section="pursuits">
       <div className="wrap">
         <div className="sec-head reveal">
           <div>
@@ -358,7 +367,7 @@ function Pursuits() {
 
 function Experience() {
   return (
-    <section className="about" id="about">
+    <section className="about" id="about" data-section="about">
       <div className="wrap">
         <div className="sec-head reveal">
           <div>
@@ -420,15 +429,15 @@ function Experience() {
 function Contact() {
   const c = PF.contact;
   return (
-    <section className="contact" id="contact">
+    <section className="contact" id="contact" data-section="contact">
       <div className="cglow"></div>
       <div className="wrap contact-inner">
         <div className="eyebrow reveal">06 / Contact</div>
         <h2 className="reveal d1">Let's build<br /><span className="it">something intelligent.</span></h2>
-        <a href={"mailto:" + c.email} className="mailbtn reveal d2">{c.email} <span>↗</span></a>
+        <a href={"mailto:" + c.email} className="mailbtn reveal d2" data-track="contact_click" data-t-method="email" data-t-link-location="contact_section">{c.email} <span>↗</span></a>
         <div className="socials reveal d3">
           {c.socials.map((s, i) => (
-            <a href={s.url} target="_blank" rel="noopener" key={i} className="social-pill" aria-label={s.label}><i className={s.i}></i>{s.label}</a>
+            <a href={s.url} target="_blank" rel="noopener" key={i} className="social-pill" aria-label={s.label} data-track="social_click" data-t-platform={s.label.toLowerCase()} data-t-link-location="contact_section"><i className={s.i}></i>{s.label}</a>
           ))}
         </div>
       </div>
@@ -437,7 +446,7 @@ function Contact() {
           <div className="row">
             <span>© {new Date().getFullYear()} {PF.name}</span>
             <span>AI Engineer · Islamabad</span>
-            <a href="#top">Back to top ↑</a>
+            <a href="#top" data-track="navigation_click" data-t-link-text="back_to_top" data-t-link-location="footer">Back to top ↑</a>
           </div>
         </div>
       </div>
